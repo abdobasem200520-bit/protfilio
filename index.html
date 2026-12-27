@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abdelrahman Basem | Portfolio</title>
+<meta name="claude:search" content="A dark personal portfolio website with orange accents. It has a hero with a photo, services, about, skill rings, a filterable project grid and a contact form.">
+<link href="https://fonts.googleapis.com/css2?family=K2D:wght@700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="w">
+<header><button id="menu" aria-label="Menu">☰</button><a class="logo" href="#home">Abdelrahman</a>
+<nav id="nav"></nav><a class="btn" href="#contact">Hire Me</a></header>
+
+<div class="hero" id="home">
+<div>
+<p style="font-size:24px">Hi I am</p><p data-t="name" style="font-size:28px;font-weight:700"></p>
+<h1 data-t="title"></h1>
+<div class="social"></div>
+<div class="row" style="margin-top:50px"><a class="btn" href="#contact">Hire Me</a><a class="btn ghost cv">Download CV</a></div>
+<div class="stats" id="stats"></div>
+</div>
+<div class="photo"><div class="circle"></div><div class="ph"></div></div>
+</div>
+
+<section id="services"><h2>Services</h2><p class="sub" data-t="servicesSub"></p><div class="grid" id="srv"></div></section>
+
+<section id="about"><h2>About Me</h2><p class="sub" data-t="aboutSub"></p>
+<div class="about"><div class="ph"></div><div><p data-t="about"></p><a class="btn cv">Download CV</a></div></div>
+<div class="skills" id="skills"></div></section>
+
+<section id="portfolio"><h2>Portfolio</h2><div class="filters" id="filters"></div><div class="grid projects" id="projects"></div></section>
+
+<section id="contact"><h2>Contact me</h2><p class="sub">Cultivating Connections: Reach Out and Connect with Me</p>
+<form id="form">
+<input name="Name" placeholder="Name" required><input name="Email" type="email" placeholder="Email" required>
+<input name="Phone" type="tel" placeholder="Phone Number"><select name="Service" id="sel"><option value="">Service of Interest</option></select>
+<input name="Timeline" placeholder="Timeline" style="align-self:start"><textarea name="Details" placeholder="Project Details..."></textarea>
+<button class="btn ghost send">Send</button><p id="msg" role="status" style="grid-column:1/-1;text-align:center"></p>
+</form></section>
+</div>
+
+<footer><a class="logo" href="#home">Abdelrahman</a><nav id="fnav"></nav><div class="social"></div>
+<div class="row"><span data-t="email"></span><span data-t="phone"></span></div><small id="by"></small></footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
