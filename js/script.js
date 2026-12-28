@@ -41,3 +41,29 @@ const body=[...new FormData(e.target)].map(([k,v])=>k+': '+v).join('\n');
 $('#msg').textContent="Your email app should open. If it doesn’t, write to "+D.email;
 location.href=`mailto:${D.email}?subject=Project inquiry&body=${encodeURIComponent(body)}`};
 $('#by').textContent=`Designed by ${D.name}, ${D.title}`;
+// ===== أنيميشن المهارات + Empty State =====
+(()=>{
+// الدواير تتملي تدريجياً لما قسم المهارات يظهر
+const box=document.querySelector('#skills');
+const items=[...box.querySelectorAll('.skill')].map((s,i)=>({ring:s.querySelector('.ring'),num:s.querySelector('b'),p:D.skills[i][1]}));
+const draw=t=>items.forEach(x=>{const v=Math.round(x.p*t);x.ring.style.setProperty('--p',v);x.num.textContent=v+'%'});
+draw(0);
+const io=new IntersectionObserver(([e])=>{
+  if(!e.isIntersecting)return;
+  io.disconnect();
+  let start;
+  const step=now=>{start??=now;const t=Math.min((now-start)/1500,1);draw(1-(1-t)**3);if(t<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+},{threshold:.25});
+io.observe(box);
+
+// رسالة لما التصنيف مفيهوش مشاريع
+const grid=document.querySelector('#projects');
+const empty=document.createElement('div');
+empty.style.cssText='text-align:center;padding:60px 24px;border:2px dashed #333;border-radius:16px';
+empty.innerHTML='<div style="font-size:48px">📂</div><h3 style="color:#dfdfdf;margin:10px 0">No projects yet</h3><p>New projects in this category are coming soon.</p>';
+grid.after(empty);
+const check=()=>empty.hidden=[...grid.children].some(p=>!p.hidden);
+check();
+document.querySelector('#filters').addEventListener('click',check);
+})();
