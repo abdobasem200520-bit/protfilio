@@ -17,7 +17,7 @@ skills:[["HTML5",90,"H5"],["CSS",85,"CSS"],["JavaScript ES6",80,"JS"],["React",7
 training:{title:"MEAN Stack Development Track",org:"National Telecommunication Institute (NTI)",meta:"Oct 2026 - Dec 2026 · 30 sessions"},
 education:{title:"Bachelor's Degree in Computer Science (Information Systems)",org:"Obour Institute for Computers and Information Systems",meta:"Current student"},
 categories:["Websites","Web apps","Desktop apps"],
-projects:[{name:"Hypermarket Management System",cat:2,img:"images/hypermarket.png",fit:true,tech:"SQL Server"},{name:"Bookshop",cat:1,img:"images/bookshop.png",fit:true,tech:"Angular, TypeScript, Node.js",live:"https://abdobasem200520-bit.github.io/bookshop-frontend/",code:"https://github.com/abdobasem200520-bit/bookshop-frontend"},{name:"Basuniny Car",cat:1,img:"images/basuniny-car.png",fit:true,tech:"React, Tailwind CSS, Strapi",code:"https://github.com/abdobasem200520-bit/car_store"}]
+projects:[{name:"Hypermarket Management System",cat:2,img:"images/hypermarket.png",fit:true,tech:"SQL Server"},{name:"Bookshop",cat:1,img:"images/bookshop.png",fit:true,tech:"Angular, TypeScript, Node.js",live:"https://abdobasem200520-bit.github.io/bookshop-frontend/",code:"https://github.com/abdobasem200520-bit/bookshop-frontend"},{name:"Basuniny Car",cat:1,img:"images/basuniny-car.png",fit:true,tech:"React, Tailwind CSS, Strapi",live:"https://abdobasem200520-bit.github.io/car_store/",code:"https://github.com/abdobasem200520-bit/car_store"}]
 };
 // =================================
 const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
