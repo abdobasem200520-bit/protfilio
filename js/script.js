@@ -12,7 +12,7 @@ services:[["Front-End Development","Clean web pages built with HTML5, CSS and Ja
 ["Back-End Development","Server-side logic and APIs with Node.js."],
 ["Databases","Designing and querying data with SQL Server."]],
 aboutSub:"Junior MEAN Stack Developer",
-about:"I am a junior MEAN stack developer who enjoys turning ideas into working web applications. I build responsive front ends with HTML5, CSS, Tailwind, Bootstrap, JavaScript ES6, TypeScript, Angular and React, and work on the back end with Node.js, Express and MongoDB. I completed the MEAN Stack Development Track at the National Telecommunication Institute (NTI) between October and December 2026, and I am currently studying Information Systems at the Obour Institute for Computers and Information Systems. I am always learning and looking for new challenges.",
+about:"I'm a full-stack web developer and Information Systems student. I completed the MEAN Stack Development Track at the National Telecommunication Institute (NTI), and I focus on Angular, Node.js and TypeScript, with solid React knowledge and a background in C# and SQL Server. I independently built a full-stack bookstore with Angular, Node.js and MongoDB.",
 skills:[["HTML5",90,"H5"],["CSS",85,"CSS"],["JavaScript ES6",80,"JS"],["React",72,"Re"],["Angular",70,"Ng"],["TypeScript",66,"TS"],["Tailwind CSS",64,"TW"],["Node.js",60,"Nd"],["MongoDB",55,"DB"],["SQL Server",50,"SQL"]],
 training:{title:"MEAN Stack Development Track",org:"National Telecommunication Institute (NTI)",meta:"Oct 2026 - Dec 2026 · 30 sessions"},
 education:{title:"Bachelor's Degree in Computer Science (Information Systems)",org:"Obour Institute for Computers and Information Systems",meta:"Current student"},
