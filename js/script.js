@@ -30,7 +30,7 @@ all('.ph').forEach(e=>e.innerHTML=D.photo?`<img src="${D.photo}" alt="${D.name}"
 all('.cv').forEach(a=>{if(D.cv){a.href=D.cv;a.target="_blank"}else a.hidden=true});
 $('#srv').innerHTML=D.services.map(s=>`<div class="card"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 014-4h6a4 4 0 014 4v2M16 3a4 4 0 010 8M22 21v-2a4 4 0 00-3-4"/></svg><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 D.services.forEach(s=>$('#sel').add(new Option(s[0])));
-$('#skills').innerHTML=D.skills.map(([n,p,i])=>`<div class="skill"><div class="ring" data-p="${p}" style="--p:${p}"><span>${i}</span></div><b>${p}%</b>${n}</div>`).join('');
+$('#skills').innerHTML=D.skills.map(([n])=>`<div class="skill">${n}</div>`).join('');
 $('#projects').innerHTML=D.projects.map(p=>`<article class="proj" data-c="${p.cat}"><div class="thumb" ${p.img?`style="background-image:url('${p.img}')${p.fit?';background-size:contain;background-repeat:no-repeat':''}"`:''}>${p.img?'':'Project image'}</div><div><span>${p.name}</span><span>${D.categories[p.cat]}</span></div>${p.tech?`<p style="padding:0 16px 8px">${p.tech}</p>`:''}${(p.live||p.code)?`<div class="plinks">${p.live?`<a href="${p.live}" target="_blank" rel="noopener">Live demo</a>`:''}${p.code?`<a href="${p.code}" target="_blank" rel="noopener">Code</a>`:''}</div>`:''}</article>`).join('');
 $('#filters').innerHTML=["All",...D.categories].map((c,i)=>`<button class="${i?'':'on'}" data-i="${i-1}">${c}</button>`).join('');
 $('#filters').onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;
@@ -41,24 +41,8 @@ const body=[...new FormData(e.target)].map(([k,v])=>k+': '+v).join('\n');
 $('#msg').textContent="Your email app should open. If it doesn’t, write to "+D.email;
 location.href=`mailto:${D.email}?subject=Project inquiry&body=${encodeURIComponent(body)}`};
 $('#by').textContent=`Designed by ${D.name}, ${D.title}`;
-// ===== أنيميشن المهارات + Empty State =====
+// ===== Empty State =====
 (()=>{
-// الدواير تتملي تدريجياً لما قسم المهارات يظهر
-const box=document.querySelector('#skills');
-const items=[...box.querySelectorAll('.skill')].map((s,i)=>({ring:s.querySelector('.ring'),num:s.querySelector('b'),p:D.skills[i][1]}));
-const draw=t=>items.forEach(x=>{const v=Math.round(x.p*t);x.ring.style.setProperty('--p',v);x.num.textContent=v+'%'});
-// القيم الحقيقية ظاهرة من الأول، والأنيميشن بيبدأ بس لما القسم يبان
-if('IntersectionObserver' in window){
-  const io=new IntersectionObserver(([e])=>{
-    if(!e.isIntersecting)return;
-    io.disconnect();
-    let start;
-    const step=now=>{start??=now;const t=Math.min((now-start)/1200,1);draw(1-(1-t)**3);if(t<1)requestAnimationFrame(step)};
-    requestAnimationFrame(step);
-  },{threshold:.2});
-  io.observe(box);
-}
-
 // رسالة لما التصنيف مفيهوش مشاريع
 const grid=document.querySelector('#projects');
 const empty=document.createElement('div');
